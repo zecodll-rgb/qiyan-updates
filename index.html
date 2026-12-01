@@ -1,0 +1,27 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قِيعان — حمّل التطبيق</title>
+<style>
+:root{--deep:#0B3C45;--pet:#13606B;--mist:#8FB8B6;--brass:#C9A66B;--sand:#F4EFE6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--sand);color:var(--deep);text-align:center}
+header{background:linear-gradient(180deg,var(--deep),var(--pet));color:var(--sand);padding:48px 20px 56px}
+h1{font-size:44px;margin:0 0 8px}.tag{color:var(--brass);font-size:18px;margin:0}
+main{max-width:520px;margin:-28px auto 40px;padding:0 16px}
+.card{background:#fff;border-radius:18px;padding:22px 18px;margin-bottom:14px;box-shadow:0 6px 22px rgba(11,60,69,.1)}
+.btn{display:block;background:var(--deep);color:var(--sand);text-decoration:none;font-size:20px;padding:15px;border-radius:14px;font-weight:700}
+.cnt{font-size:34px;font-weight:700;color:var(--pet)}.small{font-size:14px;color:#4b6a6f;line-height:1.9;margin:6px 0 0}
+ul{text-align:right;line-height:2;padding-inline-start:20px;margin:6px 0 0}
+</style></head><body>
+<header><h1>قِيعان</h1><p class="tag">أرضُك هناك… تنتظر غِراسك</p></header>
+<main>
+<div class="card"><a class="btn" id="dl" href="https://github.com/zecodll-rgb/qiyan-updates/releases/latest/download/qiyan.apk">⬇ تحميل التطبيق للأندرويد</a>
+<p class="small" id="ver">&nbsp;</p></div>
+<div class="card"><div class="cnt" id="n">…</div><p class="small">مرّة تحميل حتى الآن</p></div>
+<div class="card"><b>مواقيت الصلاة والأذان والأذكار</b><ul><li>مواقيت أوقاف غزة، أو حساب مواقيت مدينتك</li><li>أذان وتذكيرات بلا إنترنت</li><li>أذكار الصباح والمساء، مسبحة، وأرض الجنة</li></ul></div>
+<div class="card"><b>طريقة التثبيت</b><ul><li>نزّل الملف ثم افتحه</li><li>إن ظهر تحذير «مصدر غير معروف» فاسمح بالتثبيت من المتصفح مرة واحدة</li><li>التطبيق خارج المتجر لأنه لم يُنشر فيه بعد؛ والملف موقَّع من مطوّره</li></ul></div>
+</main>
+<script>
+fetch('https://api.github.com/repos/zecodll-rgb/qiyan-updates/releases?per_page=100').then(r=>r.json()).then(rs=>{
+ let t=0;rs.forEach(r=>(r.assets||[]).forEach(a=>{if(/\.apk$/.test(a.name))t+=a.download_count}));
+ document.getElementById('n').textContent=t.toLocaleString('ar-EG');
+ if(rs[0])document.getElementById('ver').textContent='النسخة '+rs[0].tag_name.replace('v','');
+}).catch(()=>{document.getElementById('n').textContent='—'});
+</script></body></html>
